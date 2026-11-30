@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">▤</span><div><b>Libra</b><small>Library Manager</small></div></div>
+    <nav>
+      <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-link" data-page="books">▤ <span>Books</span></button>
+      <button class="nav-link" data-page="members">♙ <span>Members</span></button>
+      <button class="nav-link" data-page="circulation">⇄ <span>Issue / Return</span></button>
+      <button class="nav-link" data-page="history">◷ <span>History</span></button>
+    </nav>
+    <div class="sidebar-foot">Library Management System<br><small>Local browser edition</small></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">LIBRARY WORKSPACE</p><h1 id="page-title">Dashboard</h1></div>
+      <div class="top-actions"><span class="today" id="today"></span><span class="avatar">L</span></div>
+    </header>
+
+    <section id="dashboard" class="page active">
+      <div class="welcome"><div><p class="eyebrow light">WELCOME BACK</p><h2>Your library, at a glance.</h2><p>Manage books, members and circulation in one place.</p></div><div class="welcome-mark">▤</div></div>
+      <div class="stats">
+        <article class="stat-card"><span class="stat-icon purple">▤</span><p>Total books</p><strong id="stat-books">0</strong><small>Books in collection</small></article>
+        <article class="stat-card"><span class="stat-icon blue">↗</span><p>Books issued</p><strong id="stat-issued">0</strong><small>Currently borrowed</small></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><p>Available books</p><strong id="stat-available">0</strong><small>Ready to issue</small></article>
+        <article class="stat-card"><span class="stat-icon orange">♙</span><p>Total members</p><strong id="stat-members">0</strong><small>Registered readers</small></article>
+      </div>
+      <div class="panel"><div class="panel-head"><div><h3>Recent activity</h3><p>Latest issue and return transactions</p></div><button class="text-btn" data-go="history">View all →</button></div><div id="recent-activity"></div></div>
+    </section>
+
+    <section id="books" class="page">
+      <div class="section-head"><div><h2>Books collection</h2><p>Add, update and organize your library books.</p></div><button class="primary" id="add-book-btn">＋ Add book</button></div>
+      <div class="toolbar"><input id="book-search" placeholder="Search by title, author or ISBN..."><select id="book-filter"><option value="all">All books</option><option value="available">Available</option><option value="issued">Issued</option></select></div>
+      <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>BOOK</th><th>AUTHOR</th><th>ISBN</th><th>QUANTITY</th><th>AVAILABLE</th><th>ACTION</th></tr></thead><tbody id="books-table"></tbody></table></div></div>
+    </section>
+
+    <section id="members" class="page">
+      <div class="section-head"><div><h2>Library members</h2><p>Manage registered students and readers.</p></div><button class="primary" id="add-member-btn">＋ Add member</button></div>
+      <div class="toolbar"><input id="member-search" placeholder="Search members by name, email or ID..."></div>
+      <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>MEMBER ID</th><th>EMAIL</th><th>PHONE</th><th>ISSUED</th><th>ACTION</th></tr></thead><tbody id="members-table"></tbody></table></div></div>
+    </section>
+
+    <section id="circulation" class="page">
+      <div class="section-head"><div><h2>Issue & return</h2><p>Keep track of borrowed books and due dates.</p></div></div>
+      <div class="two-col">
+        <div class="panel form-panel"><h3>Issue a book</h3><p class="muted">Create a new borrowing record.</p>
+          <form id="issue-form">
+            <label>Member<select id="issue-member" required></select></label>
+            <label>Book<select id="issue-book" required></select></label>
+            <label>Issue date<input type="date" id="issue-date" required></label>
+            <label>Due date<input type="date" id="due-date" required></label>
+            <button class="primary full" type="submit">Issue book</button>
+          </form>
+        </div>
+        <div class="panel"><h3>Currently issued</h3><p class="muted">Return a book when it comes back.</p><div id="issued-list"></div></div>
+      </div>
+      <p class="fine-note">Late fine: ₹5 per day after the due date. Fine is calculated when the book is returned.</p>
+    </section>
+
+    <section id="history" class="page">
+      <div class="section-head"><div><h2>Transaction history</h2><p>All book issue and return records.</p></div></div>
+      <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>DATE</th><th>BOOK</th><th>MEMBER</th><th>ISSUED</th><th>DUE</th><th>RETURNED</th><th>FINE</th><th>STATUS</th></tr></thead><tbody id="history-table"></tbody></table></div></div>
+    </section>
+  </main>
+
+  <dialog id="book-dialog">
+    <form id="book-form" method="dialog">
+      <div class="modal-head"><div><h3 id="book-dialog-title">Add a book</h3><p>Enter the book details below.</p></div><button type="button" class="close" data-close="book-dialog">×</button></div>
+      <input type="hidden" id="edit-book-id">
+      <label>Book title<input id="book-title" required maxlength="100" placeholder="e.g. The Alchemist"></label>
+      <label>Author<input id="book-author" required maxlength="80" placeholder="Author name"></label>
+      <label>ISBN<input id="book-isbn" required maxlength="30" placeholder="ISBN number"></label>
+      <label>Quantity<input id="book-quantity" type="number" min="1" max="10000" required value="1"></label>
+      <div class="modal-actions"><button type="button" class="secondary" data-close="book-dialog">Cancel</button><button class="primary" type="submit">Save book</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="member-dialog">
+    <form id="member-form" method="dialog">
+      <div class="modal-head"><div><h3>Add a member</h3><p>Register a student or reader.</p></div><button type="button" class="close" data-close="member-dialog">×</button></div>
+      <label>Full name<input id="member-name" required maxlength="80"></label>
+      <label>Email<input id="member-email" type="email" required maxlength="100"></label>
+      <label>Phone<input id="member-phone" required maxlength="20"></label>
+      <div class="modal-actions"><button type="button" class="secondary" data-close="member-dialog">Cancel</button><button class="primary" type="submit">Save member</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
